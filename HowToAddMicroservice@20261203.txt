@@ -3,3 +3,4 @@ cd to the folder
 Copy and update .yo-rc.json and XXX.jdl to the folder
 cmd switch to the folder and run jhipster
 run jhipster jdl XXX.jdl
+In gateway folder, update .yo-rc.json and then run jhipster
