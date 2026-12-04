@@ -1,0 +1,7 @@
+1. Run all components locally using docker
+1.1 Add, update, delete microservice and entities
+1.2 Add, update, delete relationships
+2. Deploy all components to Google cloud (with kubenetes)
+3. Configurate Github action for CICD
+4. Build a shopping cart application
+5. Build an application for mobiles
