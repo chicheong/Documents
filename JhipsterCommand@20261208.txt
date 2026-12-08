@@ -1,0 +1,4 @@
+npm install -g generator-jhipster
+npm update -g generator-jhipster
+
+
