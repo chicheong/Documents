@@ -1,0 +1,7 @@
+Create a folder, e.g. KubernetesDemo
+cd to the folder
+cmd switch to the folder and run jhipster k8s
+-Kubernetes namespace: default
+-base Docker image to repository: cheong0427
+-edge services: LoadBalancer
+-dynamic storage: Yes
