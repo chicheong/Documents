@@ -1,3 +1,0 @@
-./mvnw package -Pprod -DskipTests jib:dockerBuild
-docker image tag microservicedemo cheong0427/microservicedemo
-docker push cheong0427/microservicedemo

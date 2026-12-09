@@ -1,0 +1,16 @@
+
+#Build local Image
+./mvnw package -Pprod -DskipTests jib:dockerBuild
+#Push to docker hub
+docker image tag microservicedemo cheong0427/microservicedemo
+docker push cheong0427/microservicedemo
+#Connect to google cloud project (console.google.cloud.com)
+gcloud config set project $project-name
+#Create google cloud cluster 
+gcloud container clusters create demo --machine-type=n1-standard-2 --scopes cloud-platform
+#Authenticate
+gcloud auth application-default login --no-launch-browser
+#Run kubectl commands to deploy
+
+#Scale microservice apps as needed
+kubectl scale deployment microservicedemo --relicas=3
