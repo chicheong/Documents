@@ -6,14 +6,26 @@ docker image tag microservicedemo cheong0427/microservicedemo
 docker push cheong0427/microservicedemo
 #Connect to google cloud project (console.google.cloud.com)
 gcloud config set project $project-name
-#Create google cloud cluster 
-gcloud container clusters create demo --machine-type=n1-standard-2 --scopes=cloud-platform --zone=asia-east2-a --num-nodes=1
+#Create google cloud cluster
+gcloud container clusters create demo \
+  --machine-type=e2-standard-2 \
+  --scopes=cloud-platform \
+  --zone=asia-east2-b \
+  --num-nodes=1
+gcloud container clusters create demo --machine-type=e2-standard-2 --scopes=cloud-platform --zone=asia-east2-b --num-nodes=1
 #Authenticate
 gcloud auth application-default login --no-launch-browser
+#Install gke-gcloud-auth-plugin
+gcloud components install gke-gcloud-auth-plugin
 #Run kubectl commands to deploy
+cd to Kubernetes folder
+kubectl apply -f gatewaydemo-k8s/
 
 #Scale microservice apps as needed
 kubectl scale deployment microservicedemo --relicas=3
 
 #Delete cluster
-gcloud container clusters delete demo --zone=asia-east2-a
+gcloud container clusters delete demo --zone=asia-east2-b --quiet
+
+#Other Kubernetes commands
+kubectl get pods --watch
