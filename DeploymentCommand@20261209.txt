@@ -3,6 +3,7 @@
 ./mvnw package -Pprod -DskipTests jib:dockerBuild
 #Push to docker hub
 docker image tag microservicedemo cheong0427/microservicedemo
+docker tag gatewaydemo:latest cheong0427/gatewaydemo:latest
 docker push cheong0427/microservicedemo
 #Connect to google cloud project (console.google.cloud.com)
 gcloud config set project $project-name
@@ -13,6 +14,8 @@ gcloud container clusters create demo \
   --zone=asia-east2-b \
   --num-nodes=1
 gcloud container clusters create demo --machine-type=e2-standard-2 --scopes=cloud-platform --zone=asia-east2-b --num-nodes=1
+#Resize cluster
+gcloud container clusters resize demo --num-nodes=2 --zone=asia-east2-b
 #Authenticate
 gcloud auth application-default login --no-launch-browser
 #Install gke-gcloud-auth-plugin
@@ -29,3 +32,4 @@ gcloud container clusters delete demo --zone=asia-east2-b --quiet
 
 #Other Kubernetes commands
 kubectl get pods --watch
+kubectl rollout restart deployment/gatewaydemo
